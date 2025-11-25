@@ -103,6 +103,7 @@ class ModuleInstance extends InstanceBase {
 		this.updateFeedbacks() // export feedbacks
 		this.updateVariableDefinitions() // export variable definitions
 		this.checkFeedbacks('function_state') // check feedbacks
+		this.checkFeedbacks('widget_state') // check feedbacks
 	}
 
 	convertDataToJavascriptObject(data) {
@@ -174,6 +175,16 @@ class ModuleInstance extends InstanceBase {
 						break
 
 					default:
+						switch (messageArray[1]) {
+							case 'BUTTON':
+								const targetWidget = this.qlcplusObj.widgets.find((w) => w.id === messageArray[0])
+								if (targetWidget) {
+									targetWidget.status = messageArray[2]
+									this.setVariableValues({ ['Widget' + targetWidget.id]: targetWidget.status })
+									this.checkFeedbacks('widgetState')
+								}
+								break
+						}
 						this.log('debug', 'no match for: ' + messageArray[0])
 						break
 				}

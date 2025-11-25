@@ -38,5 +38,37 @@ module.exports = async (instance) => {
 				}
 			},
 		},
+		widgetState: {
+			name: 'State of widget',
+			type: 'boolean',
+			label: 'Widget State',
+			options: [
+				{
+					type: 'dropdown',
+					label: 'Widget',
+					id: 'widgetID',
+					default: 0,
+					choices: instance.qlcplusObj.widgets,
+				},
+				{
+					type: 'number',
+					label: 'Threshold Value',
+					id: 'value',
+					default: 0,
+					min: 0,
+					max: 255,
+				},
+			],
+			callback: ({ options }) => {
+				if (!instance.qlcplusObj.widgets) return false
+				const targetWidget = instance.qlcplusObj.widgets.find((f) => f.id === options.widgetID)
+				if (targetWidget) {
+					if (targetWidget.status > options.value) {
+						return true
+					}
+					return false
+				}
+			},
+		},
 	})
 }
